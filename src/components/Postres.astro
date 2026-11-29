@@ -1,0 +1,49 @@
+---
+import Foto from './Foto.astro';
+import Precio from './Precio.astro';
+import { item } from '../data/carta';
+
+const postres = [
+  { ...item('postres', 'Crème brûlée'), foto: 'creme-brulee', alt: 'Crème brûlée caramelizándose con soplete' },
+  { ...item('postres', 'Crêpes Suzette'), foto: 'crepes-suzette', alt: 'Crêpes Suzette con rodajas de naranja en salsa cítrica' },
+  { ...item('postres', 'Tarte tatin'), foto: 'tarte-tatin', alt: 'Tarte tatin de manzana caramelizada con nueces' },
+];
+---
+<section class="postres contenedor" aria-labelledby="postres-titulo">
+  <figure class="frase" data-reveal>
+    <blockquote lang="fr" class="cita">«Un dessert par jour éloigne la tristesse»</blockquote>
+    <figcaption class="muted">Un postre al día mantiene la tristeza en la lejanía.</figcaption>
+  </figure>
+  <h2 id="postres-titulo" class="titulo-carta" data-reveal>Postres</h2>
+  <ul role="list" class="lista" data-scroll-x>
+    {postres.map((p) => (
+      <li data-reveal>
+        <div class="media"><Foto id={p.foto} alt={p.alt} sizes="(min-width: 900px) min(30vw, 380px), 78vw" /></div>
+        <div class="fila"><h3>{p.nombre}</h3><Precio valor={p.precio!} /></div>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  .postres { padding-block: var(--space-10); display: grid; gap: var(--space-6); }
+  .frase { display: grid; gap: var(--space-3); max-width: 18ch; }
+  .frase .cita { font-size: clamp(2.5rem, 1.6rem + 4.5vw, 5.5rem); }
+  .frase figcaption { font-size: 0.9375rem; max-width: 34ch; }
+  .lista {
+    display: grid; grid-auto-flow: column; grid-auto-columns: 78%;
+    gap: var(--space-4); overflow-x: auto; scroll-snap-type: x mandatory;
+    padding-bottom: var(--space-3);
+    margin-inline: calc(-1 * var(--page-inset)); padding-inline: var(--page-inset); scroll-padding-inline: var(--page-inset);
+    scrollbar-width: none;
+  }
+  .lista li { display: grid; gap: var(--space-3); scroll-snap-align: start; }
+  .media { border-radius: var(--radius-card); overflow: hidden; aspect-ratio: 4 / 5; }
+  .media :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .fila { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-3); }
+  h3 { font-size: 1.125rem; font-weight: 700; }
+  @media (min-width: 900px) {
+    .frase { max-width: none; }
+    .lista { grid-auto-flow: row; grid-template-columns: repeat(3, 1fr); margin-inline: 0; padding-inline: 0; overflow: visible; gap: var(--space-6); }
+  }
+</style>

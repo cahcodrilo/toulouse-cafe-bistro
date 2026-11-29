@@ -1,0 +1,58 @@
+---
+import { ruta } from '../lib/ruta';
+import Foto from './Foto.astro';
+import Precio from './Precio.astro';
+import Boton from './Boton.astro';
+import { item, type Item } from '../data/carta';
+
+type Plato = Item & { foto?: string; alt?: string };
+const platos: Plato[] = [
+  { ...item('platos', 'Confit de canard'), foto: 'confit-de-canard', alt: 'Confit de canard con champiñones salteados' },
+  { ...item('platos', 'Lomo Robespierre') },
+  { ...item('ensaladas', 'La salade niçoise'), foto: 'salade-nicoise', alt: 'Salade niçoise con atún sellado en un plato con el logo tls' },
+  { ...item('sopas-pasta', 'Sopa de cebolla') },
+];
+---
+<section class="firma contenedor" aria-labelledby="firma-titulo">
+  <header class="cabecera" data-reveal>
+    <p class="eyebrow">Más que una cafetería</p>
+    <h2 id="firma-titulo" class="titulo-carta">Platos de bistró</h2>
+    <p class="muted bajada">Cocina francesa de siempre, servida al almuerzo en Providencia.</p>
+  </header>
+  <ol role="list" class="lista">
+    {platos.map((p, i) => (
+      <li class:list={['plato', { 'con-foto': p.foto }]} data-reveal>
+        {p.foto && (
+          <div class="media">
+            <Foto id={p.foto} alt={p.alt!} sizes="(min-width: 900px) min(40vw, 520px), calc(100vw - 40px)" />
+          </div>
+        )}
+        <div class="texto">
+          <span class="num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+          <div class="fila"><h3>{p.nombre}</h3><Precio valor={p.precio!} /></div>
+          <p class="muted">{p.detalle}</p>
+        </div>
+      </li>
+    ))}
+  </ol>
+  <Boton href={ruta("/carta#platos")} variante="secundario" icono="carta">Ver todos los platos</Boton>
+</section>
+
+<style>
+  .firma { padding-block: var(--space-10); display: grid; gap: var(--space-7); justify-items: start; }
+  .cabecera { display: grid; gap: var(--space-2); }
+  .bajada { max-width: 46ch; }
+  .lista { display: grid; gap: var(--space-7); width: 100%; }
+  .plato { display: grid; gap: var(--space-4); align-content: start; }
+  .media { border-radius: var(--radius-card); overflow: hidden; aspect-ratio: 4 / 3; }
+  .media :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .texto { display: grid; gap: var(--space-2); border-top: 1px solid var(--ss-border); padding-top: var(--space-4); }
+  .num { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.2em; color: var(--ss-primary); }
+  .fila { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-4); }
+  h3 { font-size: 1.375rem; font-weight: 700; line-height: 1.15; }
+  .texto p { max-width: 48ch; }
+  @media (min-width: 900px) {
+    .lista { grid-template-columns: repeat(2, 1fr); column-gap: var(--space-9); row-gap: var(--space-8); }
+    .plato:not(.con-foto) { align-self: end; }
+  }
+</style>

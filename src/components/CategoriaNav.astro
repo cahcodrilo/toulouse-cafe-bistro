@@ -1,0 +1,70 @@
+---
+import type { Categoria } from '../data/carta';
+interface Props { categorias: Categoria[] }
+const { categorias } = Astro.props;
+---
+<nav class="cat-nav" aria-label="Categorías de la carta">
+  <ul role="list" class="pistas" data-scroll-x>
+    {categorias.map((c) => (
+      <li><a href={`#${c.id}`} data-cat={c.id}>{c.titulo}</a></li>
+    ))}
+  </ul>
+</nav>
+
+<script>
+  function activarNav() {
+    const enlaces = [...document.querySelectorAll<HTMLAnchorElement>('.cat-nav a[data-cat]')];
+    if (!enlaces.length) return;
+    const porId = new Map(enlaces.map((a) => [a.dataset.cat!, a]));
+    const marcar = (id: string) => {
+      enlaces.forEach((a) => a.removeAttribute('aria-current'));
+      const a = porId.get(id);
+      if (!a) return;
+      a.setAttribute('aria-current', 'true');
+      const pista = a.closest('ul');
+      if (pista) requestAnimationFrame(() => pista.scrollTo({ left: a.offsetLeft - (pista.clientWidth - a.offsetWidth) / 2 }));
+    };
+    const io = new IntersectionObserver(
+      (entradas) => {
+        const visible = entradas.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
+        if (visible) marcar(visible.target.id);
+      },
+      { rootMargin: '-30% 0px -60% 0px' },
+    );
+    document.querySelectorAll('.categoria').forEach((s) => io.observe(s));
+  }
+  document.addEventListener('astro:page-load', activarNav);
+</script>
+
+<style>
+  .cat-nav {
+    position: sticky;
+    top: calc(64px + env(safe-area-inset-top));
+    z-index: 40;
+    background: color-mix(in srgb, var(--ss-background) 92%, transparent);
+    border-block: 1px solid var(--ss-border);
+    backdrop-filter: blur(8px);
+  }
+  .pistas {
+    display: flex; gap: var(--space-1);
+    overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none;
+    padding-inline: var(--page-inset);
+    max-width: var(--content-max); margin-inline: auto;
+  }
+  .pistas::-webkit-scrollbar { display: none; }
+  a {
+    display: inline-flex; align-items: center; min-height: var(--tap);
+    padding-inline: var(--space-3); white-space: nowrap; scroll-snap-align: start;
+    font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+    text-decoration: none; color: var(--ss-muted-foreground);
+  }
+  @media (min-width: 1200px) {
+    .pistas { max-width: none; justify-content: center; padding-inline: var(--space-4); gap: 0; }
+    a { padding-inline: var(--space-2); letter-spacing: 0.06em; font-size: 0.6875rem; }
+  }
+  a[aria-current] {
+    color: var(--ss-foreground);
+    text-decoration: underline; text-decoration-color: var(--ss-primary);
+    text-decoration-thickness: 2px; text-underline-offset: 0.6em;
+  }
+</style>

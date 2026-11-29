@@ -1,0 +1,56 @@
+---
+import { ruta } from '../lib/ruta';
+import Foto from './Foto.astro';
+import Precio from './Precio.astro';
+import Boton from './Boton.astro';
+import { categoria } from '../data/carta';
+const brunch = categoria('brunch').items;
+---
+<section class="brunch" aria-labelledby="brunch-titulo">
+  <div class="contenedor grilla">
+    <div class="media" data-reveal>
+      <Foto
+        id="brunch-merveilleux"
+        alt="Brunch Merveilleux: huevos fritos, tocino, tomates cherry, champiñones y pan de campo, con café y vitamina naranja"
+        sizes="(min-width: 900px) min(40vw, 480px), calc(100vw - 40px)"
+        widths={[320, 480, 640, 800, 954]}
+      />
+    </div>
+    <div class="contenido" data-reveal>
+      <p class="eyebrow">El favorito de quienes ya vinieron</p>
+      <h2 id="brunch-titulo" class="titulo-carta">Brunch</h2>
+      <ul role="list" class="items">
+        {brunch.map((b) => (
+          <li>
+            <div class="fila"><h3>{b.nombre}</h3><Precio valor={b.precio!} /></div>
+            <p class="muted">{b.detalle}</p>
+          </li>
+        ))}
+      </ul>
+      <figure class="resena">
+        <blockquote>«Buen espacio, buena iluminación, buena comida de calidad.»</blockquote>
+        <figcaption class="muted">Victor M. · reseña en Google</figcaption>
+      </figure>
+      <Boton href={ruta("/carta#brunch")} variante="texto" icono="carta">Ver desayunos y brunch</Boton>
+    </div>
+  </div>
+</section>
+
+<style>
+  .brunch { background: var(--ss-surface); padding-block: var(--space-10); }
+  .grilla { display: grid; gap: var(--space-7); }
+  .media { border-radius: var(--radius-card); overflow: hidden; aspect-ratio: 954 / 1200; max-height: 80svh; }
+  .media :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .contenido { display: grid; gap: var(--space-4); align-content: center; justify-items: start; }
+  .items { display: grid; gap: var(--space-5); margin-block: var(--space-3); width: 100%; }
+  .items li { display: grid; gap: var(--space-1); padding-bottom: var(--space-5); border-bottom: 1px solid var(--ss-border); }
+  .fila { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-4); }
+  h3 { font-size: 1.125rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }
+  .items p { font-size: 0.9375rem; max-width: var(--measure); }
+  .resena { display: grid; gap: var(--space-1); padding-left: var(--space-4); border-left: 2px solid var(--ss-primary); }
+  .resena blockquote { font-family: var(--font-quote); font-style: italic; font-size: 1.5rem; line-height: 1.2; color: var(--brand-sand); }
+  .resena figcaption { font-size: 0.8125rem; }
+  @media (min-width: 900px) {
+    .grilla { grid-template-columns: 5fr 6fr; gap: var(--space-9); align-items: center; }
+  }
+</style>

@@ -1,0 +1,42 @@
+---
+import Base from '../layouts/Base.astro';
+import Encabezado from '../components/Encabezado.astro';
+import CategoriaNav from '../components/CategoriaNav.astro';
+import Categoria from '../components/Categoria.astro';
+import Boton from '../components/Boton.astro';
+import Pie from '../components/Pie.astro';
+import { carta } from '../data/carta';
+import { whatsappUrl } from '../data/negocio';
+---
+<Base
+  title="La carta · Toulouse Café Bistró"
+  description="Carta 2026 de Toulouse Café Bistró: desayunos, brunch, viennoiseries, ensaladas, platos de bistró, sándwiches, postres y cafetería, con precios."
+>
+  <Encabezado actual="carta" />
+  <main id="contenido" class="carta">
+    <header class="contenedor intro">
+      <p class="eyebrow">Carta 2026</p>
+      <h1 class="titulo-carta">La carta</h1>
+      <p class="muted">Del croissant de la mañana al confit de canard del almuerzo. Precios en pesos chilenos.</p>
+      <p class="menu-dia">
+        <strong>¿Menú del día?</strong> Cambia cada día:
+        <Boton href={whatsappUrl} variante="texto" icono="mensaje" externo>pregúntanos por WhatsApp</Boton>
+      </p>
+    </header>
+    <CategoriaNav categorias={carta} />
+    <div class="contenedor">
+      {carta.map((c, i) => <Categoria categoria={c} prioridad={i === 0} />)}
+    </div>
+  </main>
+  <Pie />
+</Base>
+
+<style>
+  .intro {
+    display: grid; gap: var(--space-3);
+    padding-top: calc(96px + env(safe-area-inset-top));
+    padding-bottom: var(--space-6);
+  }
+  .intro h1 { font-size: clamp(2.5rem, 1.6rem + 4vw, 4.5rem); }
+  .menu-dia { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); }
+</style>

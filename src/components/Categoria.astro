@@ -1,0 +1,78 @@
+---
+import Foto from './Foto.astro';
+import Precio from './Precio.astro';
+import { formatoPrecio } from '../lib/precio';
+import type { Categoria } from '../data/carta';
+
+interface Props { categoria: Categoria; prioridad?: boolean }
+const { categoria: c, prioridad = false } = Astro.props;
+const alts: Record<string, string> = {
+  'tostadas-francesas': 'Tostadas francesas con miel, frutillas y manzana caramelizada',
+  'brunch-merveilleux': 'Brunch Merveilleux con huevos fritos, tocino y champiñones',
+  viennoiseries: 'Croissants y viennoiseries sobre pizarra',
+  'salade-nicoise': 'Salade niçoise con atún sellado',
+  'confit-de-canard': 'Confit de canard con champiñones salteados',
+  'lomo-grillado': 'Lomo grillado sobre tabla de madera',
+  'sandwich-baguette': 'Sándwich en baguette con jamón, queso y rúcula',
+  'creme-brulee': 'Crème brûlée caramelizándose con soplete',
+  'taza-espresso': 'Taza de espresso',
+};
+---
+<section id={c.id} class="categoria" aria-labelledby={`t-${c.id}`}>
+  {c.fotoId && (
+    <div class:list={['media', { taza: c.fotoId === 'taza-espresso' }]} transition:name={`foto-${c.id}`}>
+      <Foto id={c.fotoId} alt={alts[c.fotoId] ?? ''} sizes="(min-width: 900px) min(36vw, 440px), calc(100vw - 40px)" prioridad={prioridad} />
+    </div>
+  )}
+  <div class="cuerpo">
+    <h2 id={`t-${c.id}`} class="titulo-carta">{c.titulo}</h2>
+    {c.bajada && <p class="bajada cita">{c.bajada}</p>}
+    <ul role="list" class="items">
+      {c.items.map((i) => (
+        <li class="item">
+          <div class="fila">
+            <h3>{i.nombre}</h3>
+            <span class="puntos" aria-hidden="true"></span>
+            {i.precio !== null && <Precio valor={i.precio} />}
+          </div>
+          {i.precioDoble && <p class="doble muted">Doble <span class="precio-doble">{formatoPrecio(i.precioDoble)}</span></p>}
+          {i.detalle && <p class="detalle muted">{i.detalle}</p>}
+        </li>
+      ))}
+    </ul>
+    {c.nota && <p class="nota">{c.nota}</p>}
+  </div>
+</section>
+
+<style>
+  .categoria {
+    display: grid; gap: var(--space-6);
+    padding-block: var(--space-9);
+    border-bottom: 1px solid var(--ss-border);
+    scroll-margin-top: calc(64px + 46px + env(safe-area-inset-top));
+  }
+  .media { border-radius: var(--radius-card); overflow: hidden; aspect-ratio: 16 / 10; background: var(--ss-surface); }
+  .media :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .media.taza { background: var(--ss-foreground); }
+  .media.taza :global(img) { object-fit: contain; padding: var(--space-5); }
+  .cuerpo { display: grid; gap: var(--space-5); align-content: start; }
+  .bajada { font-size: 1.375rem; max-width: 32ch; }
+  .items { display: grid; gap: var(--space-5); }
+  .item { display: grid; gap: var(--space-1); }
+  .fila { display: flex; align-items: baseline; gap: var(--space-3); }
+  h3 { font-size: 1rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em; line-height: 1.3; }
+  .puntos { flex: 1; min-width: var(--space-4); border-bottom: 1px dotted var(--ss-border); transform: translateY(-4px); }
+  .detalle, .doble { font-size: 0.9375rem; max-width: var(--measure); }
+  .precio-doble { white-space: nowrap; color: var(--brand-sand); }
+  .nota {
+    font-size: 0.875rem; font-weight: 500;
+    padding: var(--space-3) var(--space-4);
+    border: 1px solid var(--ss-border); border-radius: var(--radius-control);
+    color: var(--ss-foreground);
+  }
+  @media (min-width: 900px) {
+    .categoria { grid-template-columns: 5fr 7fr; gap: var(--space-9); align-items: start; }
+    .media { position: sticky; top: calc(64px + 46px + var(--space-6)); aspect-ratio: 4 / 5; }
+    .categoria:not(:has(.media)) .cuerpo { grid-column: 2; }
+  }
+</style>

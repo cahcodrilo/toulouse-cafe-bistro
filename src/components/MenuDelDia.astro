@@ -1,0 +1,25 @@
+---
+import Boton from './Boton.astro';
+import { whatsappUrl } from '../data/negocio';
+---
+<section class="menu-dia" aria-labelledby="menu-dia-titulo">
+  <div class="contenedor interior" data-reveal>
+    <div>
+      <p class="eyebrow">Cada día, algo distinto</p>
+      <h2 id="menu-dia-titulo" class="titulo-carta">Menú del día</h2>
+    </div>
+    <p class="texto">Cambia cada día según lo que llega a la cocina. Pregúntanos por el de hoy y te lo contamos.</p>
+    <Boton href={`${whatsappUrl}?text=${encodeURIComponent('Hola, ¿cuál es el menú del día de hoy?')}`} icono="mensaje" externo>
+      Preguntar por WhatsApp
+    </Boton>
+  </div>
+</section>
+
+<style>
+  .menu-dia { background: var(--ss-chrome); color: var(--ss-chrome-foreground); padding-block: var(--space-9); }
+  .interior { display: grid; gap: var(--space-5); justify-items: start; }
+  .texto { font-size: 1.125rem; max-width: 40ch; }
+  @media (min-width: 900px) {
+    .interior { grid-template-columns: 1fr 1.2fr auto; align-items: center; gap: var(--space-8); }
+  }
+</style>

@@ -1,0 +1,28 @@
+# StyleSeed — Design Lock
+<!-- Selections persist here. This file cannot waive StyleSeed core invariants. -->
+- App domain: content
+- Surface: website
+- Surface adapter: product-ui
+- Page type: landing
+- Output grammar: expressive-marketing
+- Grammar path: built-in:engine/RULESETS.md
+- Grammar fallback: editorial-reading
+- Reference confidence: n/a
+- Brand recipe: expressive-brand
+- Palette recipe: editorial-ink
+- Key color: #E7D0A7
+- Palette character: deep
+- Palette mode: dark
+- Palette harmony: tonal
+- Surface temperature: warm
+- Aesthetic profile: editorial
+- Skin: custom
+- Primary action: #E7D0A7
+- Font: Montserrat (sustituto libre de Gotham) + Cormorant Garamond (citas en francés)
+- Radius: soft
+- Elevation: dark=tonal ramp + hairline; sin sombras pesadas
+- Density: comfortable
+- Motion: Silk restrained
+- Imagery/data role: fotografía de producto a sangre sobre pizarra; precios como dato legible, sin gráficos
+- Signature move: "la carta que se sirve sola": cada sección de la carta abre con su plato firma a sangre, y el vapor del logo acompaña el scroll
+- Locked: 2026-11-29

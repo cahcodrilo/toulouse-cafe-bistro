@@ -1,0 +1,83 @@
+---
+import { ruta } from '../lib/ruta';
+import Foto from './Foto.astro';
+import Logo from './Logo.astro';
+import Boton from './Boton.astro';
+import EstadoAbierto from './EstadoAbierto.astro';
+import { claim, mapsUrl } from '../data/negocio';
+---
+<section class="hero" aria-labelledby="hero-titulo">
+  <div class="hero-media" aria-hidden="false">
+    <Foto
+      id="tostadas-francesas"
+      alt="Tostadas francesas de pan brioche con miel cayendo, frutillas, arándanos y manzana caramelizada"
+      sizes="100vw"
+      widths={[480, 800, 1240]}
+      prioridad
+      class="hero-foto"
+    />
+  </div>
+  <div class="hero-velo" aria-hidden="true"></div>
+
+  <div class="contenedor hero-contenido">
+    <Logo class="hero-logo" />
+    <p class="eyebrow">Café · Brunch · Bistró en Providencia</p>
+    <h1 id="hero-titulo" class="hero-titulo">{claim}</h1>
+    <div class="hero-acciones">
+      <Boton href={ruta("/carta")} icono="carta">Ver la carta</Boton>
+      <Boton href={mapsUrl} variante="secundario" icono="mapa" externo>Cómo llegar</Boton>
+    </div>
+    <EstadoAbierto />
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    isolation: isolate;
+    min-height: max(600px, 100svh);
+    display: flex;
+    align-items: flex-end;
+    overflow: hidden;
+    padding-block: calc(88px + env(safe-area-inset-top)) var(--space-8);
+  }
+  .hero-media { position: absolute; inset: 0; z-index: -2; }
+  .hero-media :global(img) {
+    width: 100%; height: 100%;
+    object-fit: cover; object-position: 42% 35%;
+    transform-origin: 50% 40%;
+  }
+  .hero-velo {
+    position: absolute; inset: 0; z-index: -1;
+    background:
+      linear-gradient(to top,
+        var(--ss-background) 0%,
+        color-mix(in srgb, var(--ss-background) 82%, transparent) 30%,
+        color-mix(in srgb, var(--ss-background) 25%, transparent) 62%,
+        color-mix(in srgb, var(--ss-background) 45%, transparent) 100%);
+  }
+  .hero-contenido { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); justify-items: start; }
+  .hero-contenido :global(.hero-logo) { width: min(64vw, 340px); margin-bottom: var(--space-3); }
+  .hero-titulo {
+    font-weight: 700;
+    font-size: clamp(2rem, 1.3rem + 3.6vw, 4.25rem);
+    line-height: 1.02;
+    letter-spacing: -0.01em;
+    max-width: 14ch;
+    text-wrap: balance;
+  }
+  .hero-acciones { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-2); }
+
+  @media (min-width: 900px) {
+    .hero { align-items: center; }
+    .hero-media :global(img) { object-position: 70% 50%; }
+    .hero-velo {
+      background:
+        linear-gradient(to right,
+          var(--ss-background) 0%,
+          color-mix(in srgb, var(--ss-background) 78%, transparent) 38%,
+          transparent 70%),
+        linear-gradient(to top, var(--ss-background) 0%, transparent 25%);
+    }
+  }
+</style>

@@ -1,0 +1,64 @@
+/* Tokens Toulouse — colores generados por StyleSeed (.styleseed/palette.css, #E7D0A7 · dark · deep · tonal). */
+:root {
+  --ss-background: #060301;
+  --ss-surface: #0F0C09;
+  --ss-chrome: #1F1811;
+  --ss-foreground: #F5F1EE;
+  --ss-muted-foreground: #A9A39E;
+  --ss-chrome-foreground: #F5F1EE;
+  --ss-border: #3F362D;
+  --ss-primary: #B9995F;
+  --ss-primary-foreground: #050302;
+  --ss-accent: #C1BE7E;
+  --ss-accent-foreground: #050302;
+  --ss-focus: #95C9FF;
+  --ss-success: #73D083;
+  --ss-success-foreground: #050302;
+  --ss-warning: #E1AD57;
+  --ss-warning-foreground: #050302;
+  --ss-danger: #FF968A;
+  --ss-danger-foreground: #050302;
+  --ss-primary-50: #FFF8EA;
+  --ss-primary-100: #FFE8C0;
+  --ss-primary-200: #EDD4A7;
+  --ss-primary-300: #D4BA8A;
+  --ss-primary-400: #B69A67;
+  --ss-primary-500: #9C7E47;
+  --ss-primary-600: #84672E;
+  --ss-primary-700: #6B501A;
+  --ss-primary-800: #503902;
+  --ss-primary-900: #342300;
+  --ss-primary-950: #1A1000;
+  --ss-accent-50: #FDFCCF;
+  --ss-accent-100: #F0EEC0;
+  --ss-accent-200: #DDDBAA;
+  --ss-accent-300: #C3C18D;
+  --ss-accent-400: #A4A26A;
+  --ss-accent-500: #8A864A;
+  --ss-accent-600: #726F31;
+  --ss-accent-700: #5B581E;
+  --ss-accent-800: #423F07;
+  --ss-accent-900: #2A2800;
+  --ss-accent-950: #141200;
+}
+
+:root {
+  --brand-sand: #E7D0A7;
+  --font-sans: 'Montserrat', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-quote: 'Cormorant Garamond', Georgia, serif;
+
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-5: 24px; --space-6: 32px;
+  --space-7: 40px; --space-8: 48px; --space-9: 64px; --space-10: 80px; --space-11: 96px;
+
+  --radius-control: 10px;
+  --radius-card: 16px;
+  --tap: 44px;
+
+  --ease-silk: cubic-bezier(.22, .61, .36, 1);
+  --dur: 600ms;
+  --dur-fast: 200ms;
+
+  --page-inset: clamp(20px, 5vw, 64px);
+  --measure: 62ch;
+  --content-max: 1200px;
+}

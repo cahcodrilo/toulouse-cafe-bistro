@@ -1,0 +1,82 @@
+---
+import { ruta } from '../lib/ruta';
+import Foto from './Foto.astro';
+import Precio from './Precio.astro';
+import Icono from './Icono.astro';
+import { rango } from '../data/carta';
+
+const momentos = [
+  {
+    cat: 'viennoiseries', foto: 'viennoiseries', eyebrow: 'Bonjour',
+    titulo: 'Café & viennoiseries',
+    texto: 'Croissant, pain au chocolat, canelé y madeleines, con un espresso o un latte.',
+    alt: 'Croissants, rollos de canela y viennoiseries sobre pizarra',
+    desde: rango('viennoiseries', 'cafe')[0],
+  },
+  {
+    cat: 'brunch', foto: 'brunch-merveilleux', eyebrow: 'Sin apuro',
+    titulo: 'Brunch',
+    texto: 'Huevos, tostones en pan brioche, vitamina naranja y café o té. Para uno o para compartir.',
+    alt: 'Brunch con huevos fritos, tocino, champiñones, pan de campo, café y vitamina naranja',
+    desde: rango('brunch')[0],
+  },
+  {
+    cat: 'platos', foto: 'confit-de-canard', eyebrow: 'Bon appétit',
+    titulo: 'Almuerzo de bistró',
+    texto: 'Confit de canard, lomo Robespierre, quiches y ensaladas para cuerpo y alma.',
+    alt: 'Confit de canard con champiñones salteados y una copa de vino tinto',
+    desde: rango('platos', 'ensaladas', 'quiches-lasanas')[0],
+  },
+];
+---
+<section class="momentos contenedor" aria-labelledby="momentos-titulo">
+  <header class="cabecera" data-reveal>
+    <p class="eyebrow">De la mañana al almuerzo</p>
+    <h2 id="momentos-titulo" class="titulo-carta">Tres momentos</h2>
+  </header>
+  <ul role="list" class="lista">
+    {momentos.map((m) => (
+      <li class="momento" data-reveal>
+        <a href={ruta(`/carta#${m.cat}`)} class="tarjeta">
+          <div class="media" transition:name={`foto-${m.cat}`}>
+            <Foto id={m.foto} alt={m.alt} sizes="(min-width: 900px) min(30vw, 380px), calc(100vw - 40px)" />
+          </div>
+          <div class="texto">
+            <p class="eyebrow">{m.eyebrow}</p>
+            <h3>{m.titulo}</h3>
+            <p class="muted">{m.texto}</p>
+            <p class="pie">
+              <Precio valor={m.desde} desde />
+              <span class="ver">Ver en la carta <Icono nombre="flecha" tamano={18} /></span>
+            </p>
+          </div>
+        </a>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  .momentos { padding-block: var(--space-11) var(--space-9); }
+  .cabecera { display: grid; gap: var(--space-2); margin-bottom: var(--space-7); }
+  .lista { display: grid; gap: var(--space-7); }
+  .tarjeta { display: grid; gap: var(--space-4); text-decoration: none; color: inherit; }
+  .media { border-radius: var(--radius-card); overflow: hidden; aspect-ratio: 4 / 3; background: var(--ss-surface); }
+  .media :global(img) { width: 100%; height: 100%; object-fit: cover; transition: transform var(--dur) var(--ease-silk); }
+  .texto { display: grid; gap: var(--space-2); }
+  h3 { font-size: 1.5rem; font-weight: 700; line-height: 1.15; }
+  .pie {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: var(--space-3); margin-top: var(--space-2); min-height: var(--tap);
+  }
+  .ver {
+    display: inline-flex; align-items: center; gap: var(--space-2);
+    font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+  }
+  @media (hover: hover) { .tarjeta:hover .media :global(img) { transform: scale(1.04); } }
+  @media (min-width: 900px) {
+    .lista { grid-template-columns: repeat(3, 1fr); gap: var(--space-6); }
+    .momento:nth-child(2) { margin-top: var(--space-9); }
+    .media { aspect-ratio: 3 / 4; }
+  }
+</style>

@@ -1,0 +1,28 @@
+---
+import Base from '../layouts/Base.astro';
+import Encabezado from '../components/Encabezado.astro';
+import Hero from '../components/Hero.astro';
+import Momentos from '../components/Momentos.astro';
+import Brunch from '../components/Brunch.astro';
+import PlatosFirma from '../components/PlatosFirma.astro';
+import MenuDelDia from '../components/MenuDelDia.astro';
+import Postres from '../components/Postres.astro';
+import ElLugar from '../components/ElLugar.astro';
+import Pie from '../components/Pie.astro';
+---
+<Base
+  title="Toulouse Café Bistró · Un rincón de Francia en Santiago"
+  description="Café, viennoiseries, brunch y almuerzo de bistró francés en La Concepción 343, Providencia. Revisa la carta, el horario y cómo llegar."
+>
+  <Encabezado actual="inicio" />
+  <main id="contenido">
+    <Hero />
+    <Momentos />
+    <Brunch />
+    <PlatosFirma />
+    <MenuDelDia />
+    <Postres />
+    <ElLugar />
+  </main>
+  <Pie />
+</Base>
