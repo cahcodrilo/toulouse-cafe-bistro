@@ -2,7 +2,7 @@
 
 *Un rincón de Francia en Santiago.* Propuesta de sitio para Toulouse Café Bistró, La Concepción 343, local 105, Providencia.
 
-**Ver el sitio:** https://cahcodrilo.github.io/toulouse-cafe-bistro/
+**Ver el sitio:** https://missger.github.io/toulouse-cafe-bistro/
 
 ## Qué incluye
 - **Inicio:** café y viennoiseries, brunch, platos de bistró, menú del día, postres, el lugar (dirección, horario y cómo llegar).
